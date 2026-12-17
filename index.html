@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>OSCreate v2.0 - Cihaz & OS İmparatorluğu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="top-bar" id="top-bar" style="display:none;">
+      <div class="stat"><span class="stat-label">Şirket</span><span class="stat-value" id="stat-company">-</span></div>
+      <div class="stat"><span class="stat-label">OS</span><span class="stat-value" id="stat-os">-</span></div>
+      <div class="stat"><span class="stat-label">Sürüm</span><span class="stat-value" id="stat-version">1.0</span></div>
+      <div class="stat"><span class="stat-label">Bütçe</span><span class="stat-value" id="stat-budget">₺0</span></div>
+      <div class="stat"><span class="stat-label">Kullanıcı</span><span class="stat-value" id="stat-users">0</span></div>
+      <div class="stat"><span class="stat-label">İtibar</span><span class="stat-value" id="stat-rep">0</span></div>
+      <div class="stat"><span class="stat-label">Stabilite</span><span class="stat-value" id="stat-stab">0%</span></div>
+      <div class="stat"><span class="stat-label">Pazar</span><span class="stat-value" id="stat-share">0%</span></div>
+    </div>
+
+    <div class="main" id="main-content">
+      <div id="setup-screen" class="panel">
+        <h2>OSCreate v2.0 - Şirket Kurulumu</h2>
+        <div class="setup-form">
+          <label>Şirket Adı</label>
+          <input type="text" id="input-company" placeholder="Örn: Nova Teknoloji" maxlength="30">
+          <label>İşletim Sistemi Adı</label>
+          <input type="text" id="input-os" placeholder="Örn: KaneOS, NovaOS" maxlength="20">
+          <label>Çekirdek Mimarisi</label>
+          <select id="input-kernel">
+            <option value="monolitik">Monolitik</option>
+            <option value="hibrit" selected>Hibrit</option>
+            <option value="mikro">Mikroçekirdek</option>
+          </select>
+          <button id="btn-start">Şirketi Kur ve Başla</button>
+          <button class="secondary" id="btn-load" style="display:none;">Kayıtlı Oyunu Yükle</button>
+        </div>
+      </div>
+
+      <div id="game-screens" style="display:none;">
+        <div id="screen-dashboard" class="screen">
+          <div class="panel">
+            <h2>Dashboard</h2>
+            <div id="dash-info"></div>
+            <button id="btn-newgame" class="secondary">Yeni Oyun Başlat</button>
+          </div>
+          <div class="panel">
+            <h2>Son Sürümler</h2>
+            <div id="history-list"></div>
+          </div>
+        </div>
+
+        <div id="screen-develop" class="screen" style="display:none;">
+          <div class="panel">
+            <h2>Özellik Geliştirme (R&D)</h2>
+            <p>Her kategoriye 0-100 arası puan verin. Yüksek puan maliyet ve çekiciliği artırır.</p>
+            <div id="features-container"></div>
+            <button id="btn-apply-features">Puanları Uygula</button>
+          </div>
+        </div>
+
+        <div id="screen-hardware" class="screen" style="display:none;">
+          <div class="panel">
+            <h2>Donanım Stüdyosu</h2>
+            <label>Cihaz Adı</label>
+            <input type="text" id="hw-name" placeholder="Örn: NovaPhone X">
+            <label>Kategori</label>
+            <select id="hw-category"></select>
+            <label>İşlemci</label>
+            <select id="hw-cpu"></select>
+            <label>Ekran</label>
+            <select id="hw-screen"></select>
+            <label>Batarya</label>
+            <select id="hw-battery"></select>
+            <label>Depolama</label>
+            <select id="hw-storage"></select>
+            <button id="btn-design-device">Cihazı Tasarla</button>
+          </div>
+          <div class="panel">
+            <h2>Tasarlanan Cihazlar</h2>
+            <div id="devices-list"></div>
+          </div>
+        </div>
+
+        <div id="screen-market" class="screen" style="display:none;">
+          <div class="panel">
+            <h2>Pazar & Rakipler</h2>
+            <div id="competitors-list"></div>
+            <label>Pazarlama Bütçesi (₺)</label>
+            <input type="number" id="marketing-amount" value="200000" min="50000" step="50000">
+            <button id="btn-marketing">Kampanya Başlat</button>
+          </div>
+        </div>
+
+        <div id="screen-root" class="screen" style="display:none;">
+          <div class="panel">
+            <h2>Sistem Erişimi / Root & Jailbreak</h2>
+            <div id="root-options"></div>
+            <button id="btn-set-root">Root Modunu Uygula</button>
+          </div>
+        </div>
+
+        <div id="screen-terminal" class="screen" style="display:none;">
+          <div class="panel">
+            <h2>Root Terminali</h2>
+            <div id="terminal">Erişim bekleniyor...</div>
+            <input type="text" id="terminal-input" placeholder="komut (help için yazın)" autocomplete="off">
+            <button id="btn-terminal-send">Çalıştır</button>
+          </div>
+        </div>
+
+        <div id="screen-release" class="screen" style="display:none;">
+          <div class="panel">
+            <h2>Güncelleme Yayınla</h2>
+            <p>Mevcut özellik ve cihazlara göre yeni sürüm hazırlayın.</p>
+            <button id="btn-release-patch">Küçük Yama (x.x.1)</button>
+            <button id="btn-release-minor">Ara Güncelleme (x.1)</button>
+            <button id="btn-release-major">Büyük Sürüm (x.0)</button>
+            <div id="release-preview"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar" id="tab-bar" style="display:none;">
+      <button class="tab active" data-screen="dashboard">Ana</button>
+      <button class="tab" data-screen="develop">Geliştir</button>
+      <button class="tab" data-screen="hardware">Donanım</button>
+      <button class="tab" data-screen="market">Pazar</button>
+      <button class="tab" data-screen="root">Root</button>
+      <button class="tab" data-screen="terminal">Terminal</button>
+      <button class="tab" data-screen="release">Yayınla</button>
+    </div>
+  </div>
+
+  <div id="notifications"></div>
+  <div id="modal-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal" id="modal-content"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="hardware.js"></script>
+  <script src="market.js"></script>
+  <script src="events.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
